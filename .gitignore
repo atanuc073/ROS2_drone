@@ -1,0 +1,48 @@
+# ============================================================
+# ROS 2 Workspace .gitignore
+# ============================================================
+
+# ── Colcon Build Artifacts ─────────────────────────────────
+build/
+install/
+log/
+logs/
+
+# ── Cloned Third-Party Repos (install via README instructions) ──
+src/ardupilot/
+src/ardupilot_gazebo/
+src/ardupilot_gz/
+src/ardupilot_sitl_models/
+src/micro_ros_agent/
+src/px4_msgs/
+src/ros_gz/
+src/sdformat_urdf/
+
+# ── ArduPilot SITL Runtime Files ───────────────────────────
+*.parm
+*.tlog
+*.tlog.raw
+eeprom.bin
+terrain/
+
+# ── Python Cache ───────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+*.egg
+
+# ── IDE / Editor ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS Files ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Gemini Agent Files ─────────────────────────────────────
+.gemini/

@@ -1,0 +1,13 @@
+# Terminal 1: rebuild
+cd ~/ros2_drone_ws && source /opt/ros/humble/setup.bash
+colcon build --packages-select drone_control_py
+
+# Terminal 1: restart simulation
+source install/setup.bash
+export GZ_VERSION=harmonic && export LIBGL_ALWAYS_SOFTWARE=1
+ros2 launch ardupilot_gz_bringup iris_runway.launch.py rviz:=true use_gz_tf:=true
+
+
+# Terminal 2: run mission (after sim is up)
+cd ~/ros2_drone_ws && source /opt/ros/humble/setup.bash && source install/setup.bash
+ros2 run drone_control_py waypoint_mission

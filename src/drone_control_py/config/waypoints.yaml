@@ -1,0 +1,40 @@
+# ============================================================
+# Waypoint Mission Configuration
+# ============================================================
+# This file defines the GPS waypoints for the autonomous mission.
+# The drone will fly to each waypoint in order, then land.
+#
+# HOW TO CUSTOMIZE:
+#   - Change takeoff_altitude to fly higher or lower
+#   - Add/remove waypoints (keep them near the default location!)
+#   - The default Gazebo runway is near lat: -35.3632, lon: 149.1652
+#   - Each 0.0001 degree ≈ ~11 meters
+# ============================================================
+
+mission:
+  # How high to take off before starting waypoints (meters)
+  takeoff_altitude: 20.0
+
+  # How close the drone needs to be to a waypoint to consider it "reached" (meters)
+  waypoint_reach_threshold: 1.0
+
+  waypoints:
+    - name: "Waypoint 1 — North"
+      latitude: -35.3625
+      longitude: 149.1652
+      altitude: 28.0
+
+    - name: "Waypoint 2 — Northeast"
+      latitude: -35.3625
+      longitude: 149.1660
+      altitude: 18.0
+
+    - name: "Waypoint 3 — East"
+      latitude: -35.3632
+      longitude: 149.1665
+      altitude: 30.0
+
+    - name: "Waypoint 4 — Return to Start"
+      latitude: -35.3632
+      longitude: 149.1652
+      altitude: 10.0

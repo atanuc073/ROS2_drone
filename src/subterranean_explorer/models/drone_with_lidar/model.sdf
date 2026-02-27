@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="drone_with_lidar">
+    <link name="base_link">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>1.5</mass>
+        <inertia>
+          <ixx>0.011</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.015</iyy><iyz>0</iyz>
+          <izz>0.021</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><box><size>0.4 0.4 0.1</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.4 0.4 0.1</size></box></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient></material>
+      </visual>
+
+      <!-- Lidar Sensor -->
+      <sensor name="gpu_lidar" type="gpu_lidar">
+        <pose>0 0 0.1 0 0 0</pose>
+        <update_rate>10</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>640</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>30.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+        <gz_frame_id>drone_with_lidar/base_link/gpu_lidar</gz_frame_id>
+      </sensor>
+    </link>
+
+    <!-- ArduPilot plugin -->
+    <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
+      <!-- ArduPilot SITL setup -->
+      <fdm_addr>127.0.0.1</fdm_addr>
+      <fdm_port_in>9002</fdm_port_in>
+      <fdm_port_out>9003</fdm_port_out>
+      
+      <!-- Motors / Rotors mapping -->
+      <modelXYZToAirplaneXdlYdlZdl>0 0 0 0 0 0</modelXYZToAirplaneXdlYdlZdl>
+      <gazeboXYZToNED>0 0 0 3.141593 0 0</gazeboXYZToNED>
+      
+      <!-- Connect Gazebo control to ArduPilot -->
+      <!-- Note: Since ardupilot_gz build failed, we might use the standard MulticopterMotor plugin if available,
+           or wait for MAVROS to handle the "Movement" if we use MAVLink-Direct -->
+    </plugin>
+  </model>
+</sdf>
